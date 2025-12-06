@@ -31,13 +31,14 @@ defmodule ElixirStorm.SqsReq do
         sigv4_opts
       end
 
-    # Use Req with aws_sigv4 authentication
+    # Use Req with aws_sigv4 authentication and Finch pool
     req_options = [
       method: :post,
       url: queue_url,
       body: body,
       headers: [{"content-type", "application/x-www-form-urlencoded"}],
-      aws_sigv4: sigv4_opts
+      aws_sigv4: sigv4_opts,
+      finch: ElixirStorm.Finch
     ]
 
     case Req.request(req_options) do

@@ -52,11 +52,11 @@ defmodule ElixirStorm.SqsHttpc do
     # Convert headers to charlist format for httpc
     httpc_headers = Enum.map(signed_headers, fn {k, v} -> {to_charlist(k), to_charlist(v)} end)
 
-    # Make request
+    # Make request with connection reuse
     url = to_charlist(queue_url)
     request = {url, httpc_headers, ~c"application/x-www-form-urlencoded", to_charlist(body)}
 
-    case :httpc.request(:post, request, [{:timeout, 30000}], []) do
+    case :httpc.request(:post, request, [{:timeout, 30000}], [{:body_format, :binary}]) do
       {:ok, {{_, 200, _}, _, _}} -> :ok
       {:ok, {{_, status, _}, _, _}} -> {:error, "HTTP #{status}"}
       {:error, reason} -> {:error, reason}

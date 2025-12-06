@@ -44,11 +44,12 @@ defmodule ElixirStorm.CLI do
           )
         end,
         max_concurrency: config.concurrency,
-        timeout: 30_000
+        timeout: 30_000,
+        on_timeout: :kill_task
       )
-      |> Enum.reduce(0, fn
-        {:ok, :ok}, acc -> acc + 1
-        _, acc -> acc
+      |> Enum.count(fn
+        {:ok, :ok} -> true
+        _ -> false
       end)
 
     # Calculate stats
