@@ -1,0 +1,19 @@
+[package]
+name = "aws_storm"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+# AWS SDK for SQS operations
+aws-config = "1.5"
+aws-sdk-sqs = "1.49"
+aws-smithy-runtime = "1.7"
+# Async runtime - tokio is the most popular choice for async Rust
+tokio = { version = "1.42", features = ["full"] }
+# Serialization/deserialization for JSON and config files
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+# Random data generation
+rand = "0.8"
+# Error handling
+anyhow = "1.0"

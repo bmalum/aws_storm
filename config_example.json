@@ -1,0 +1,10 @@
+{
+  "queue_url": "https://sqs.us-east-1.amazonaws.com/123456789012/my-queue",
+  "message_count": 10000,
+  "message_template": {
+    "id": "{{random_uuid}}",
+    "timestamp": "{{random_timestamp}}",
+    "user": "{{random_string}}",
+    "value": "{{random_number}}"
+  }
+}
