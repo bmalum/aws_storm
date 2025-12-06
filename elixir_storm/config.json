@@ -1,0 +1,12 @@
+{
+  "queue_url": "https://sqs.eu-central-1.amazonaws.com/537124966503/NomNomNom",
+  "message_count": 5000,
+  "concurrency": 500,
+  "verbose": false,
+  "message_template": {
+    "id": "{{random_uuid}}",
+    "timestamp": "{{random_timestamp}}",
+    "user": "{{random_string}}",
+    "value": "{{random_number}}"
+  }
+}
