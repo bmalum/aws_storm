@@ -21,8 +21,11 @@ defmodule ElixirStorm.Application do
 
 
     children = [
-      # Starts a worker by calling: ElixirStorm.Worker.start_link(arg)
-      # {ElixirStorm.Worker, arg}
+      {Finch,
+       name: ElixirStorm.Finch,
+       pools: %{
+         default: [size: 500]
+       }}
     ]
 
     # See https://hexdocs.pm/elixir/Supervisor.html
